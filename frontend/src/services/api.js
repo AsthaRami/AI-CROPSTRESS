@@ -3,7 +3,7 @@
 import axios from 'axios'
 
 const API = axios.create({
-  baseURL: 'http://localhost:5001',
+  baseURL: 'https://ai-cropstress-backend.onrender.com',
   headers: { 'Content-Type': 'application/json' }
 })
 

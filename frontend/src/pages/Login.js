@@ -47,8 +47,8 @@ export default function Login({ onLogin, mode = 'login', onBackToLanding, theme,
     setMessage('');
     try {
       const url = isRegister
-        ? 'http://127.0.0.1:5001/api/auth/register'
-        : 'http://127.0.0.1:5001/api/auth/login';
+        ? 'https://ai-cropstress-backend.onrender.com/api/auth/register'
+        : 'https://ai-cropstress-backend.onrender.com/api/auth/login';
       const res  = await fetch(url, {
         method : 'POST',
         headers: { 'Content-Type': 'application/json' },

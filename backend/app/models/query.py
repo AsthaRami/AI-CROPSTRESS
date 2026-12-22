@@ -22,6 +22,9 @@ class Query(db.Model):
         return {
             'id': self.id,
             'farmer_id': self.farmer_id,
+            'farmer_name': self.farmer.name if self.farmer else f'Farmer #{self.farmer_id}',
+            'farmer_phone': self.farmer.phone if self.farmer else '',
+            'farmer_location': (self.farmer.location if (self.farmer and self.farmer.location) else 'Anand, Gujarat'),
             'title': self.title,
             'description': self.description,
             'crop_type': self.crop_type,

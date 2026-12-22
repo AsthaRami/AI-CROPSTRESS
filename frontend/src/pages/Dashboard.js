@@ -163,7 +163,7 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
   }), [token]);
 
   const fetchWeather = (city) => {
-    fetch(`http://localhost:5001/api/weather/${city}`)
+    fetch(`https://ai-cropstress-backend.onrender.com/api/weather/${city}`)
       .then(r => r.json())
       .then(d => {
         setWeatherData(d);
@@ -172,7 +172,7 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
   };
 
   const fetchMarket = () => {
-    fetch('http://localhost:5001/api/market/latest')
+    fetch('https://ai-cropstress-backend.onrender.com/api/market/latest')
       .then(r => r.json())
       .then(d => setMarketPrices(d.prices || []))
       .catch(() => {});
@@ -183,13 +183,13 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
   };
 
   const loadAll = useCallback(() => {
-    fetch('http://localhost:5001/api/farm/dashboard', { headers })
+    fetch('https://ai-cropstress-backend.onrender.com/api/farm/dashboard', { headers })
       .then(r => r.json()).then(d => setStats(d)).catch(() => {});
-    fetch('http://localhost:5001/api/farm/list', { headers })
+    fetch('https://ai-cropstress-backend.onrender.com/api/farm/list', { headers })
       .then(r => r.json()).then(d => setFarms(d.farms || [])).catch(() => {});
-    fetch('http://localhost:5001/api/detect/history', { headers })
+    fetch('https://ai-cropstress-backend.onrender.com/api/detect/history', { headers })
       .then(r => r.json()).then(d => setHistory(d.detections || [])).catch(() => {});
-    fetch('http://localhost:5001/api/alerts/active', { headers })
+    fetch('https://ai-cropstress-backend.onrender.com/api/alerts/active', { headers })
       .then(r => r.json()).then(d => setAlerts(d.alerts || [])).catch(() => {});
     
     // Farmer specific data
@@ -236,7 +236,7 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
     setMsg('');
     if (!newFarm.name || !newFarm.location) return setMsg('Please fill Name and Location');
     try {
-      const r = await fetch('http://localhost:5001/api/farm/add', {
+      const r = await fetch('https://ai-cropstress-backend.onrender.com/api/farm/add', {
         method: 'POST', headers,
         body: JSON.stringify(newFarm)
       });
@@ -274,7 +274,7 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
   const deleteDetection = async (id) => {
     if (!window.confirm("Are you sure you want to delete this scan?")) return;
     try {
-      const res = await fetch(`http://localhost:5001/api/detect/delete/${id}`, {
+      const res = await fetch(`https://ai-cropstress-backend.onrender.com/api/detect/delete/${id}`, {
         method: 'POST',
         headers
       });
@@ -293,7 +293,7 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
   const deleteAccount = async () => {
     if (deleteConfirmText !== 'DELETE') return setMsg('Please type DELETE to confirm');
     try {
-      const res = await fetch('http://localhost:5001/api/auth/delete_account', {
+      const res = await fetch('https://ai-cropstress-backend.onrender.com/api/auth/delete_account', {
         method: 'POST', headers
       });
       if (res.ok) {
@@ -309,7 +309,7 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
   const updateProfile = async () => {
     setMsg('');
     try {
-      const res = await fetch('http://localhost:5001/api/auth/profile/update', {
+      const res = await fetch('https://ai-cropstress-backend.onrender.com/api/auth/profile/update', {
         method: 'POST', headers,
         body: JSON.stringify(profileData)
       });
@@ -352,7 +352,7 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
 
     setBotMessage('');
     try {
-        const res = await fetch('http://localhost:5001/api/kisan-bot/chat', {
+        const res = await fetch('https://ai-cropstress-backend.onrender.com/api/kisan-bot/chat', {
             method: 'POST', headers,
             body: JSON.stringify({ message: textToSend, lang: lang })
         });
@@ -1220,7 +1220,7 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
                                   )}
                               </div>
                               <div style={{ width:isSmallMobile?'100%':200 }}>
-                                  {q.image_path && <img src={`http://localhost:5001/uploads/${q.image_path}`} alt="query" style={{ width:'100%', borderRadius:16, border:`1px solid ${borderCol}` }} />}
+                                  {q.image_path && <img src={`https://ai-cropstress-backend.onrender.com/uploads/${q.image_path}`} alt="query" style={{ width:'100%', borderRadius:16, border:`1px solid ${borderCol}` }} />}
                               </div>
                           </div>
                           
@@ -1600,7 +1600,7 @@ export default function Dashboard({ user, onLogout, onUpdateProfile, theme, togg
                        <h4 style={{ margin:'0 0 15px', color:txtSec }}>Visual Documentation</h4>
                        {/* Note: backend serves static files from /uploads path if configured */}
                        <div style={{ position: 'relative', display: 'inline-block', borderRadius: 20, overflow: 'hidden', border: `2px solid ${borderCol}`, background: '#0f172a', padding: '10px' }}>
-                          <img src={`http://localhost:5001/uploads/${selectedReport.image_path.split('\\').pop().split('/').pop()}`} alt="scan" style={{ maxWidth:'100%', maxHeight:400, objectFit:'contain', display: 'block', borderRadius: '12px' }} />
+                          <img src={`https://ai-cropstress-backend.onrender.com/uploads/${selectedReport.image_path.split('\\').pop().split('/').pop()}`} alt="scan" style={{ maxWidth:'100%', maxHeight:400, objectFit:'contain', display: 'block', borderRadius: '12px' }} />
                           
                           {/* Animated Scanning Overlay */}
                           <div style={{

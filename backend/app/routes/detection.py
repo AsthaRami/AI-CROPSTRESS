@@ -332,7 +332,9 @@ def detect_batch():
             'bounding_boxes': analysis.get('bounding_boxes', []),
             'treatment': analysis.get('treatment'),
             'recommendations': analysis.get('recommendations', []),
-            'details': analysis.get('disease', {}).get('details', {})
+            'details': analysis.get('disease', {}).get('details', {}),
+            'consensus': analysis.get('consensus', {}),
+            'nutrient_profile': analysis.get('nutrient_profile', {})
         })
 
     total_scanned = len(individual_results)

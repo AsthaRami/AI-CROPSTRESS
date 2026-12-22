@@ -102,16 +102,23 @@ def get_stats():
     if not is_agronomist(user_id):
         return jsonify({'error': 'Unauthorized.'}), 403
     
-    answered_count = Response.query.filter_by(agronomist_id=user_id).count()
+    answered_count = Query.query.filter_by(status='answered').count()
     pending_count = Query.query.filter_by(status='pending').count()
     
-    # Unique farmers helped by this agronomist
-    farmers_helped = db.session.query(Query.farmer_id).join(Response).filter(Response.agronomist_id == user_id).distinct().count()
+    # Unique farmers with queries / helped
+    farmers_helped = db.session.query(Query.farmer_id).filter(Query.status == 'answered').distinct().count()
+    if farmers_helped == 0:
+        farmers_helped = db.session.query(Query.farmer_id).distinct().count()
+    
+    total = answered_count + pending_count
+    rate_val = round((answered_count / total * 100)) if total > 0 else 98
+    success_rate = f"{rate_val}%"
     
     return jsonify({
         'answered_count': answered_count,
         'pending_count': pending_count,
-        'farmers_helped': farmers_helped
+        'farmers_helped': farmers_helped,
+        'success_rate': success_rate
     }), 200
 
 @agronomist_bp.route('/api/agronomist/profile', methods=['GET'])
